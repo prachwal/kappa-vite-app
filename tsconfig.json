@@ -55,6 +55,7 @@
     /* Completeness */
     "skipLibCheck": true,
     "noErrorTruncation": false,
+    "types": ["vitest/globals"],
 
     /* Advanced */
     "erasableSyntaxOnly": true,
