@@ -3,6 +3,10 @@
     /* Language and Environment */
     "target": "ES2024",
     "lib": ["ES2024", "DOM", "DOM.Iterable", "DOM.AsyncIterable"],
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
     "useDefineForClassFields": true,
     "moduleDetection": "force",
 
@@ -11,8 +15,6 @@
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
-    "allowSyntheticDefaultImports": true,
-    "esModuleInterop": true,
 
     /* JavaScript Support */
     "allowJs": true,
@@ -65,6 +67,6 @@
     "traceResolution": false,
     "tsBuildInfoFile": "./dist/.tsbuildinfo"
   },
-  "include": ["src", "eslint.config.js", ".prettierrc"],
+  "include": ["src/**/*", "eslint.config.js", ".prettierrc"],
   "exclude": ["node_modules", "dist", "build", ".git", "*.config.js"]
 }

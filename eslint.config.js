@@ -6,16 +6,16 @@ import globals from 'globals';
 export default tseslint.config(
     { ignores: ['dist/', 'node_modules/', '*.config.*'] },
     js.configs.recommended,
-    ...tseslint.configs.recommendedTypeChecked,
-    ...tseslint.configs.stylistic,
+    ...tseslint.configs.recommended,
     {
         languageOptions: {
             parser: tseslint.parser,
             parserOptions: {
                 ecmaVersion: 'latest',
                 sourceType: 'module',
-                project: './tsconfig.json',
-                tsconfigRootDir: import.meta.dirname,
+                ecmaFeatures: {
+                    jsx: true,
+                },
             },
             globals: {
                 ...globals.browser,
@@ -23,24 +23,15 @@ export default tseslint.config(
             },
         },
         rules: {
-            // TypeScript specific rules
+            // TypeScript specific rules (bez wymagania informacji typów)
             '@typescript-eslint/no-unused-vars': ['warn', {
                 argsIgnorePattern: '^_',
                 varsIgnorePattern: '^_',
                 caughtErrorsIgnorePattern: '^_',
             }],
             '@typescript-eslint/explicit-module-boundary-types': 'off',
-            '@typescript-eslint/explicit-function-return-type': 'off',
             '@typescript-eslint/no-explicit-any': 'warn',
-            '@typescript-eslint/no-unsafe-assignment': 'warn',
-            '@typescript-eslint/no-unsafe-member-access': 'warn',
-            '@typescript-eslint/no-unsafe-call': 'warn',
-            '@typescript-eslint/no-unsafe-return': 'warn',
-            '@typescript-eslint/prefer-nullish-coalescing': 'error',
-            '@typescript-eslint/prefer-optional-chain': 'error',
             '@typescript-eslint/consistent-type-imports': 'error',
-            '@typescript-eslint/no-floating-promises': 'error',
-            '@typescript-eslint/await-thenable': 'error',
 
             // General rules
             'no-console': ['warn', { allow: ['warn', 'error'] }],
@@ -53,13 +44,6 @@ export default tseslint.config(
             'arrow-spacing': 'error',
             'prefer-arrow-callback': 'error',
             'no-duplicate-imports': 'error',
-            'sort-imports': ['error', {
-                ignoreCase: false,
-                ignoreDeclarationSort: true,
-                ignoreMemberSort: false,
-                memberSyntaxSortOrder: ['none', 'all', 'multiple', 'single'],
-                allowSeparatedGroups: false,
-            }],
         },
     },
     {
