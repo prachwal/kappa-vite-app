@@ -1,5 +1,6 @@
 import { useState } from "preact/hooks";
 import viteLogo from "/vite.svg";
+import { appName } from "./config/appConfig";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -18,7 +19,7 @@ function App() {
         </div>
 
         <h1 className="text-3xl font-bold text-center text-gray-800 mb-6">
-          Vite + Preact + Tailwind
+          {appName.value}
         </h1>
 
         <div className="text-center">
